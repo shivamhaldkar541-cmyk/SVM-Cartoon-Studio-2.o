@@ -1,0 +1,6 @@
+{
+  "name": "SVM Cartoon Studio",
+  "description": "AI cartoon video creator with Hindi & English story generation, Ghibli-inspired scene artwork, voice narration, timeline editor, and MP4 slideshow export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

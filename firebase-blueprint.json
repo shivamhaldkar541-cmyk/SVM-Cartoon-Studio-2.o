@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "CartoonProject": {
+      "title": "CartoonProject",
+      "description": "A user-owned AI cartoon video project with story script, character bible, scene metadata, and music mix settings. Binary images, audio, and exported MP4 files are stored on-device.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Project title (1-120 chars)."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["hi", "en"],
+          "description": "Story narration language code."
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["16:9", "9:16"],
+          "description": "Target video format (YouTube 16:9 or Shorts 9:16)."
+        },
+        "visualStyle": {
+          "type": "string",
+          "enum": ["ghibli-fantasy", "watercolor-storybook", "stylized-3d"],
+          "description": "Cartoon illustration aesthetic preset."
+        },
+        "storyPrompt": {
+          "type": "string",
+          "description": "Original story idea prompt entered by the user (max 2000 chars)."
+        },
+        "characters": {
+          "type": "array",
+          "description": "Bounded character consistency profiles (max 6 items)."
+        },
+        "scenes": {
+          "type": "array",
+          "description": "Bounded ordered cartoon scenes (max 8 items)."
+        },
+        "musicTrackId": {
+          "type": "string",
+          "description": "Selected royalty-free preset ID or custom track identifier."
+        },
+        "musicTrackName": {
+          "type": "string",
+          "description": "Display name of the selected background music track."
+        },
+        "voiceVolume": {
+          "type": "number",
+          "description": "Narration volume multiplier (0.0 to 1.5)."
+        },
+        "musicVolume": {
+          "type": "number",
+          "description": "Background music volume multiplier (0.0 to 1.0)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "language",
+        "aspectRatio",
+        "visualStyle",
+        "storyPrompt",
+        "characters",
+        "scenes",
+        "voiceVolume",
+        "musicVolume",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": {
+        "$ref": "#/entities/CartoonProject"
+      },
+      "description": "Private user-scoped cartoon video projects."
+    }
+  }
+}
